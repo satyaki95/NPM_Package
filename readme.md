@@ -10,6 +10,12 @@ A minimal Express 5 application that responds with `Hello World!` at the root ro
 
 Location: [`express/`](./express/)
 
+### Nodemon
+
+A minimal Express 5 application configured with Nodemon to automatically restart the server when files change.
+
+Location: [`nodemon/`](./nodemon/)
+
 ## Prerequisites
 
 - [Node.js](https://nodejs.org/) 18 or newer
@@ -37,11 +43,25 @@ node server.js
 
 Open [http://localhost:3000/](http://localhost:3000/) in a browser.
 
+For the Nodemon project, run `npm run dev` instead of starting it directly:
+
+```bash
+cd nodemon
+npm install
+npm run dev
+```
+
 ## Project structure
 
 ```text
 Npm_Package/
 ├── express/
+│   ├── node_modules/
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── readme.md
+│   └── server.js
+├── nodemon/
 │   ├── node_modules/
 │   ├── package.json
 │   ├── package-lock.json

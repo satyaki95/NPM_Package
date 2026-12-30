@@ -16,6 +16,12 @@ A minimal Express 5 application configured with Nodemon to automatically restart
 
 Location: [`nodemon/`](./nodemon/)
 
+### Mongoose
+
+An Express 5 application with Mongoose and MongoDB CRUD routes for student records.
+
+Location: [`mongoose/`](./mongoose/)
+
 ## Prerequisites
 
 - [Node.js](https://nodejs.org/) 18 or newer
@@ -51,6 +57,14 @@ npm install
 npm run dev
 ```
 
+For the Mongoose project, start MongoDB first and then run:
+
+```bash
+cd mongoose
+npm install
+npm run dev
+```
+
 ## Project structure
 
 ```text
@@ -63,6 +77,13 @@ Npm_Package/
 │   └── server.js
 ├── nodemon/
 │   ├── node_modules/
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── readme.md
+│   └── server.js
+├── mongoose/
+│   ├── node_modules/
+│   ├── src/
 │   ├── package.json
 │   ├── package-lock.json
 │   ├── readme.md

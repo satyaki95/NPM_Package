@@ -28,6 +28,12 @@ An Express 5 and Mongoose application that loads the server port and MongoDB con
 
 Location: [`dotenv/`](./dotenv/)
 
+### Multer
+
+An Express 5 and Mongoose application that supports student CRUD operations and image uploads with Multer.
+
+Location: [`multer/`](./multer/)
+
 ## Prerequisites
 
 - [Node.js](https://nodejs.org/) 18 or newer
@@ -79,6 +85,30 @@ npm install
 npm run dev
 ```
 
+For the Multer project, create a `.env` file with `PORT` and `MONGO_URI`, then run:
+
+```bash
+cd multer
+npm install
+npm run dev
+```
+
+The Multer API supports student CRUD operations and image uploads. Create or update a student with the multipart form field `image`:
+
+```bash
+curl -X POST http://localhost:5000/api/students \
+  -F "name=Alex" \
+  -F "age=20" \
+  -F "email=alex@example.com" \
+  -F "image=@./alex.jpg"
+```
+
+Uploaded files are available under `/uploads`, for example:
+
+```text
+http://localhost:5000/uploads/alex-jpg-1730000000000.jpeg
+```
+
 ## Project structure
 
 ```text
@@ -105,6 +135,22 @@ Npm_Package/
 ├── dotenv/
 │   ├── node_modules/
 │   ├── src/
+│   ├── .env
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── readme.md
+│   └── server.js
+├── ejs/
+│   ├── node_modules/
+│   ├── src/
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── readme.md
+│   └── server.js
+├── multer/
+│   ├── node_modules/
+│   ├── src/
+│   ├── uploads/
 │   ├── .env
 │   ├── package.json
 │   ├── package-lock.json

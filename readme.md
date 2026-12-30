@@ -22,6 +22,12 @@ An Express 5 application with Mongoose and MongoDB CRUD routes for student recor
 
 Location: [`mongoose/`](./mongoose/)
 
+### Dotenv
+
+An Express 5 and Mongoose application that loads the server port and MongoDB connection from environment variables.
+
+Location: [`dotenv/`](./dotenv/)
+
 ## Prerequisites
 
 - [Node.js](https://nodejs.org/) 18 or newer
@@ -65,6 +71,14 @@ npm install
 npm run dev
 ```
 
+For the Dotenv project, create a `.env` file with `PORT` and `MONGODB_URI`, then run:
+
+```bash
+cd dotenv
+npm install
+npm run dev
+```
+
 ## Project structure
 
 ```text
@@ -84,6 +98,14 @@ Npm_Package/
 ├── mongoose/
 │   ├── node_modules/
 │   ├── src/
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── readme.md
+│   └── server.js
+├── dotenv/
+│   ├── node_modules/
+│   ├── src/
+│   ├── .env
 │   ├── package.json
 │   ├── package-lock.json
 │   ├── readme.md

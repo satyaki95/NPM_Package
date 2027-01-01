@@ -25,23 +25,23 @@ MONGO_URI=mongodb://127.0.0.1:27017/student_db
 
 ## Browser UI
 
-| Method | URL | Action |
-| --- | --- | --- |
-| `GET` | `/api/ui` | Display all students |
-| `GET` | `/api/ui/search?name=<name>` | Search students by name |
-| `POST` | `/api/students/ui/create` | Create a student |
-| `POST` | `/api/students/ui/:id/update` | Update a student |
-| `POST` | `/api/students/ui/:id/delete` | Delete a student |
+| Method | URL                           | Action                  |
+| ------ | ----------------------------- | ----------------------- |
+| `GET`  | `/api/ui`                     | Display all students    |
+| `GET`  | `/api/ui/search?name=<name>`  | Search students by name |
+| `POST` | `/api/students/ui/create`     | Create a student        |
+| `POST` | `/api/students/ui/:id/update` | Update a student        |
+| `POST` | `/api/students/ui/:id/delete` | Delete a student        |
 
 Create, update, and delete forms submit standard HTML form data. Successful actions redirect back to `/api/ui`.
 
 ## JSON API
 
-| Method | URL | Action |
-| --- | --- | --- |
-| `GET` | `/api/students` | List students |
-| `GET` | `/api/students/:id` | Get a student |
-| `POST` | `/api/students` | Create a student |
-| `PUT` | `/api/students/:id` | Update a student |
-| `DELETE` | `/api/students/:id` | Delete a student |
-| `GET` | `/api/students/search/:name` | Search by name |
+| Method   | URL                          | Action           |
+| -------- | ---------------------------- | ---------------- |
+| `GET`    | `/api/students`              | List students    |
+| `GET`    | `/api/students/:id`          | Get a student    |
+| `POST`   | `/api/students`              | Create a student |
+| `PUT`    | `/api/students/:id`          | Update a student |
+| `DELETE` | `/api/students/:id`          | Delete a student |
+| `GET`    | `/api/students/search/:name` | Search by name   |

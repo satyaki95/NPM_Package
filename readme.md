@@ -34,6 +34,18 @@ An Express 5 and Mongoose application that supports student CRUD operations and 
 
 Location: [`multer/`](./multer/)
 
+### EJS
+
+An Express 5, EJS, and Mongoose student manager with server-rendered pages and student CRUD routes.
+
+Location: [`ejs/`](./ejs/)
+
+### Joi
+
+An Express 5 and Mongoose REST API that validates student request data with Joi before database operations.
+
+Location: [`joi/`](./joi/)
+
 ## Prerequisites
 
 - [Node.js](https://nodejs.org/) 18 or newer
@@ -89,6 +101,24 @@ For the Multer project, create a `.env` file with `PORT` and `MONGO_URI`, then r
 
 ```bash
 cd multer
+npm install
+npm run dev
+```
+
+For the EJS project, create a `.env` file with `PORT` and `MONGO_URI`, then run:
+
+```bash
+cd ejs
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000/api/ui` when the EJS app uses the example port.
+
+For the Joi project, create a `.env` file with `PORT` and `MONGO_URI`, then run:
+
+```bash
+cd joi
 npm install
 npm run dev
 ```
@@ -151,6 +181,14 @@ Npm_Package/
 │   ├── node_modules/
 │   ├── src/
 │   ├── uploads/
+│   ├── .env
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── readme.md
+│   └── server.js
+├── joi/
+│   ├── node_modules/
+│   ├── src/
 │   ├── .env
 │   ├── package.json
 │   ├── package-lock.json

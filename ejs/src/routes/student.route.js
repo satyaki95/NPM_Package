@@ -6,7 +6,13 @@ const studentController = require("../controllers/student.controller");
 router.post("/students", studentController.createStudent);
 
 // Render the student management UI
-router.get("/ui", (req, res) => res.render("students"));
+router.get("/ui", studentController.renderStudents);
+router.get("/ui/search", studentController.searchStudentsForUi);
+
+// HTML form actions
+router.post("/students/ui/create", studentController.createStudentFromUi);
+router.post("/students/ui/:id/update", studentController.updateStudentFromUi);
+router.post("/students/ui/:id/delete", studentController.deleteStudentFromUi);
 
 // Get all students
 router.get("/students", studentController.getAllStudents);

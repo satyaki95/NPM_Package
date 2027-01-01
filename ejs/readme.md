@@ -1,34 +1,41 @@
 # EJS Student Manager
 
-An Express and MongoDB student directory with separate EJS pages styled with Bootstrap 5. Browser forms use native GET and POST requests; the same predefined `/api/students` routes continue to serve JSON to API clients.
+An Express, EJS, and MongoDB student directory styled with Bootstrap 5.
+
+The browser UI uses server-rendered HTML and native form requests. It does not use JavaScript or `fetch`.
+
+## Requirements
+
+- Node.js
+- MongoDB
 
 ## Setup
 
 1. Install dependencies with `npm install`.
 2. Set `PORT` and `MONGO_URI` in the project `.env` file.
 3. Start the app with `npm run dev`.
-4. Open `http://localhost:<PORT>/api/students` in a browser.
+4. Open `http://localhost:<PORT>/api/ui` in a browser.
 
-## Browser pages and forms
+Example `.env`:
 
-Browser page requests should accept HTML (as normal browser navigation does).
+```env
+PORT=3000
+MONGO_URI=mongodb://127.0.0.1:27017/student_db
+```
 
-| Method | URL | Page or action |
+## Browser UI
+
+| Method | URL | Action |
 | --- | --- | --- |
-| `GET` | `/api/students` | Student directory |
-| `GET` | `/api/students?name=<name>` | Search the directory |
-| `GET` | `/api/students?new=1` | Add student form |
-| `GET` | `/api/students/:id` | Student details |
-| `GET` | `/api/students/:id?edit=1` | Edit student form |
-| `POST` | `/api/students` | Create student |
-| `POST` | `/api/students` with `action=update` and `id` | Update student |
-| `POST` | `/api/students` with `action=delete` and `id` | Delete student |
+| `GET` | `/api/ui` | Display all students |
+| `GET` | `/api/ui/search?name=<name>` | Search students by name |
+| `POST` | `/api/students/ui/create` | Create a student |
+| `POST` | `/api/students/ui/:id/update` | Update a student |
+| `POST` | `/api/students/ui/:id/delete` | Delete a student |
 
-Bootstrap CSS is loaded from jsDelivr. The EJS pages are in `views/` and use shared layout partials from `views/layout/`.
+Create, update, and delete forms submit standard HTML form data. Successful actions redirect back to `/api/ui`.
 
 ## JSON API
-
-Requests that ask for JSON keep the existing API behavior:
 
 | Method | URL | Action |
 | --- | --- | --- |

@@ -1,0 +1,20 @@
+body {
+  min-height: 100vh;
+  background: #f4f7fb;
+}
+
+.card {
+  border: 0;
+  border-radius: 12px;
+}
+
+.table thead th {
+  border-bottom-width: 1px;
+  color: #6c757d;
+  font-size: 0.875rem;
+}
+
+.modal-content {
+  border: 0;
+  border-radius: 12px;
+}

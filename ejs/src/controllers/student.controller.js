@@ -1,6 +1,60 @@
 const Student = require("../models/student.model");
 
 class StudentController {
+  async renderStudents(req, res) {
+    try {
+      const students = await Student.find();
+      res.render("students", { students, searchName: "" });
+    } catch (error) {
+      res.status(500).send(error.message);
+    }
+  }
+
+  async searchStudentsForUi(req, res) {
+    try {
+      const searchName = req.query.name || "";
+      const students = await Student.find({
+        name: { $regex: searchName, $options: "i" },
+      });
+      res.render("students", { students, searchName });
+    } catch (error) {
+      res.status(500).send(error.message);
+    }
+  }
+
+  async createStudentFromUi(req, res) {
+    try {
+      const { name, age, email } = req.body;
+      await Student.create({ name, age, email });
+      res.redirect("/api/ui");
+    } catch (error) {
+      res.status(400).send(error.message);
+    }
+  }
+
+  async updateStudentFromUi(req, res) {
+    try {
+      const { name, age, email } = req.body;
+      await Student.findByIdAndUpdate(
+        req.params.id,
+        { name, age, email },
+        { new: true, runValidators: true },
+      );
+      res.redirect("/api/ui");
+    } catch (error) {
+      res.status(400).send(error.message);
+    }
+  }
+
+  async deleteStudentFromUi(req, res) {
+    try {
+      await Student.findByIdAndDelete(req.params.id);
+      res.redirect("/api/ui");
+    } catch (error) {
+      res.status(500).send(error.message);
+    }
+  }
+
   // Create a new student
   async createStudent(req, res) {
     try {

@@ -46,6 +46,12 @@ An Express 5 and Mongoose REST API that validates student request data with Joi 
 
 Location: [`joi/`](./joi/)
 
+### Cloudinary
+
+An Express 5 and Mongoose API that accepts image uploads with Multer and streams them to Cloudinary with Streamifier.
+
+Location: [`cloudinary/`](./cloudnary/)
+
 ## Prerequisites
 
 - [Node.js](https://nodejs.org/) 18 or newer
@@ -123,6 +129,14 @@ npm install
 npm run dev
 ```
 
+For the Cloudinary project, create a `.env` file with `PORT`, `MONGO_URI`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET`, then run:
+
+```bash
+cd cloudinary
+npm install
+npm run dev
+```
+
 The Multer API supports student CRUD operations and image uploads. Create or update a student with the multipart form field `image`:
 
 ```bash
@@ -138,6 +152,18 @@ Uploaded files are available under `/uploads`, for example:
 ```text
 http://localhost:5000/uploads/alex-jpg-1730000000000.jpeg
 ```
+
+The Cloudinary API uploads student images to the `students` folder in Cloudinary:
+
+```bash
+curl -X POST http://localhost:3005/api/students \
+  -F "name=Alex" \
+  -F "age=20" \
+  -F "email=alex@example.com" \
+  -F "image=@./alex.jpg"
+```
+
+The Cloudinary project uses Multer memory storage, converts the uploaded buffer to a readable stream with Streamifier, and sends it to Cloudinary.
 
 ## Project structure
 
@@ -189,6 +215,19 @@ Npm_Package/
 ├── joi/
 │   ├── node_modules/
 │   ├── src/
+│   ├── .env
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── readme.md
+│   └── server.js
+├── cloudinary/
+│   ├── node_modules/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── utils/
 │   ├── .env
 │   ├── package.json
 │   ├── package-lock.json
